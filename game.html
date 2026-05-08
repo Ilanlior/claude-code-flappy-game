@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Bird - משחק</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-page">
+  <header class="hud">
+    <div class="hud-left">
+      <span class="hud-label">משתמש:</span>
+      <span class="hud-value" id="userLabel">—</span>
+      <button id="logoutBtn" class="btn-ghost">התנתק</button>
+    </div>
+    <div class="hud-center">
+      <span class="hud-label">ניקוד:</span>
+      <span class="hud-value" id="scoreLabel">0</span>
+      <span class="hud-label">שיא:</span>
+      <span class="hud-value" id="highScoreLabel">0</span>
+    </div>
+    <div class="hud-right">
+      <label class="hud-label">קושי:
+        <select id="difficulty">
+          <option value="easy">קל</option>
+          <option value="medium" selected>בינוני</option>
+          <option value="hard">קשה</option>
+        </select>
+      </label>
+      <button id="soundToggleBtn" class="btn-ghost">🔊 קול</button>
+      <button id="restartBtn" class="btn-primary">שחק שוב</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="480" height="640"></canvas>
+    </div>
+
+    <aside class="leaderboard">
+      <h2>🏆 טבלת מובילים</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>שחקן</th>
+            <th>ניקוד</th>
+            <th>קושי</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <p class="hint">לחצו Space או על המסך כדי לעוף 🐤</p>
+    </aside>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

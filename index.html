@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Bird - התחברות</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <h1 class="auth-title">🐤 Flappy Bird</h1>
+    <p class="auth-subtitle">התחברו כדי לשחק ולהיכנס לטבלת המובילים</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="login">התחברות</button>
+      <button class="tab" data-tab="register">הרשמה</button>
+    </div>
+
+    <form id="loginForm" class="auth-form active" autocomplete="off">
+      <label>
+        שם משתמש
+        <input type="text" id="loginUsername" required minlength="3" autocomplete="username">
+      </label>
+      <label>
+        סיסמה
+        <input type="password" id="loginPassword" required minlength="4" autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn-primary">התחבר</button>
+      <div class="error" id="loginError"></div>
+    </form>
+
+    <form id="registerForm" class="auth-form" autocomplete="off">
+      <label>
+        שם משתמש
+        <input type="text" id="regUsername" required minlength="3" autocomplete="username">
+      </label>
+      <label>
+        סיסמה
+        <input type="password" id="regPassword" required minlength="4" autocomplete="new-password">
+      </label>
+      <label>
+        אימות סיסמה
+        <input type="password" id="regPassword2" required minlength="4" autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn-primary">הירשם</button>
+      <div class="error" id="registerError"></div>
+    </form>
+
+    <p class="auth-note">⚠️ דמו בלבד — הסיסמאות נשמרות hashed בדפדפן (localStorage)</p>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    Auth.redirectIfAuthenticated();
+
+    const tabs = document.querySelectorAll('.tab');
+    const forms = {
+      login: document.getElementById('loginForm'),
+      register: document.getElementById('registerForm')
+    };
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const target = t.dataset.tab;
+        Object.entries(forms).forEach(([k, f]) => {
+          f.classList.toggle('active', k === target);
+        });
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('registerError').textContent = '';
+      });
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      errEl.textContent = '';
+      try {
+        const u = document.getElementById('loginUsername').value;
+        const p = document.getElementById('loginPassword').value;
+        await Auth.login(u, p);
+        window.location.href = 'game.html';
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('registerError');
+      errEl.textContent = '';
+      const u = document.getElementById('regUsername').value;
+      const p1 = document.getElementById('regPassword').value;
+      const p2 = document.getElementById('regPassword2').value;
+      if (p1 !== p2) {
+        errEl.textContent = 'הסיסמאות לא תואמות';
+        return;
+      }
+      try {
+        await Auth.register(u, p1);
+        window.location.href = 'game.html';
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
